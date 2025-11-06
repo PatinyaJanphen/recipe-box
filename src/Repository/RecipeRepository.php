@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Recipe;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -14,6 +15,17 @@ class RecipeRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Recipe::class);
+    }
+
+    public function findByAuthor(User $user): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.author = :user')
+            ->setParameter('user', $user)
+            ->orderBy('r.titleRecipe', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
     }
 
     //    /**
