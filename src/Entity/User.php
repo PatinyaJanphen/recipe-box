@@ -41,18 +41,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $lastname = null;
 
-    #[ORM\Column(length: 6, nullable: true)]
-    private ?string $resetOtp = null;
-
-    #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $resetOtpExpire = null;
-
-    #[ORM\Column(length: 6, nullable: true)]
-    private ?string $otpVeriflyEmail = null;
-
-    #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $otpVeriflyEmaiExpire = null;
-
     #[ORM\Column]
     private ?\DateTimeImmutable $createAt = null;
 
@@ -179,54 +167,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setLastname(string $lastname): static
     {
         $this->lastname = $lastname;
-
-        return $this;
-    }
-
-    public function getResetOtp(): ?string
-    {
-        return $this->resetOtp;
-    }
-
-    public function setResetOtp(?string $resetOtp): static
-    {
-        $this->resetOtp = $resetOtp;
-
-        return $this;
-    }
-
-    public function getResetOtpExpire(): ?\DateTimeImmutable
-    {
-        return $this->resetOtpExpire;
-    }
-
-    public function setResetOtpExpire(?\DateTimeImmutable $resetOtpExpire): static
-    {
-        $this->resetOtpExpire = $resetOtpExpire;
-
-        return $this;
-    }
-
-    public function getOtpVeriflyEmail(): ?string
-    {
-        return $this->otpVeriflyEmail;
-    }
-
-    public function setOtpVeriflyEmail(?string $otpVeriflyEmail): static
-    {
-        $this->otpVeriflyEmail = $otpVeriflyEmail;
-
-        return $this;
-    }
-
-    public function getOtpVeriflyEmaiExpire(): ?\DateTimeImmutable
-    {
-        return $this->otpVeriflyEmaiExpire;
-    }
-
-    public function setOtpVeriflyEmaiExpire(?\DateTimeImmutable $otpVeriflyEmaiExpire): static
-    {
-        $this->otpVeriflyEmaiExpire = $otpVeriflyEmaiExpire;
 
         return $this;
     }
