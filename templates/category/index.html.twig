@@ -1,37 +1,37 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Category index{% endblock %}
+{% block title %}Category index
+{% endblock %}
 
 {% block body %}
-    <h1>Category index</h1>
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h1 class="h3 mb-0 text-dark fw-bold">
+			หมวดหมู่
+		</h1>
+		<a href="{{ path('app_category_new') }}" class="btn btn-primary px-4 py-2">เพิ่มหมวดหมู่</a>
+	</div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>TitleCategory</th>
-                <th>Description</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for category in categories %}
-            <tr>
-                <td>{{ category.id }}</td>
-                <td>{{ category.titleCategory }}</td>
-                <td>{{ category.description }}</td>
-                <td>
-                    <a href="{{ path('app_category_show', {'id': category.id}) }}">show</a>
-                    <a href="{{ path('app_category_edit', {'id': category.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_category_new') }}">Create new</a>
+	<div class="row">
+		{% for category in categories %}
+			<div class="col-sm-6 mb-4">
+				<div class="card">
+					<div class="card-body">
+						<img src="..." class="card-img-top" alt="...">
+						<div>
+							<h5 class="card-title">หมวดหมู่:
+								{{ category.titleCategory }}</h5>
+							<p class="card-text">
+								คำอธิบาย:
+								{{ category.description ? category.description : 'ไม่มีคำอธิบาย' }}
+							</p>
+							<p class="card-text">จำนวนสูตร:
+								{{ category.recipes|length ? category.recipes|length : '0' }}
+							</p>
+							<a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn btn-primary mt-1">ดู</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
 {% endblock %}

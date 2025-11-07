@@ -1,33 +1,96 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}สมัครสมาชิก
+{% endblock %}
 
 {% block body %}
-    {% for flash_error in app.flashes('verify_email_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
+	<div class="d-flex align-items-center justify-content-center min-vh-100 p-3 p-sm-0">
+		<div class="card shadow-lg p-4 p-sm-5" style="width: 100%; max-width: 400px;">
 
-    <h1>Register</h1>
+			<h2 class="h3 fw-semibold text-center mb-3 text-dark">
+				สร้างบัญชี
+			</h2>
+			<p class="text-center text-sm mb-4 text-secondary">
+				สร้างบัญชีของคุณ!
+			</p>
 
-    {{ form_errors(registrationForm) }}
+			{% for flash_error in app.flashes('verify_email_error') %}
+				<div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+			{% endfor %}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email,{
-            label: 'อีเมล'
-        }) }}
-        {{ form_row(registrationForm.plainPassword.first, {
-            label: 'รหัสผ่าน'
-        }) }}
-        {{ form_row(registrationForm.plainPassword.second, {
-            label: 'ยืนยันรหัสผ่าน'
-        }) }}
-        {{ form_row(registrationForm.firstname, {
-            label: 'ชื่อ'
-        }) }}
-        {{ form_row(registrationForm.lastname, {
-            label: 'นามสกุล'
-        }) }}
+			{{ form_start(registrationForm, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+			{{ form_errors(registrationForm) }}
+
+			<div class="mb-3">
+				{{ form_label(registrationForm.email, 'อีเมล', {'label_attr': {'class': 'form-label visually-hidden'}}) }}
+				{{ form_widget(registrationForm.email, {
+                    'attr': {
+                        'class': 'form-control rounded-pill bg-light border-0 py-2 px-4',
+                        'placeholder': 'อีเมล'
+                    }
+                }) }}
+				{{ form_errors(registrationForm.email) }}
+			</div>
+
+			<div class="mb-3">
+				{{ form_label(registrationForm.plainPassword.first, 'รหัสผ่าน', {'label_attr': {'class': 'form-label visually-hidden'}}) }}
+				{{ form_widget(registrationForm.plainPassword.first, {
+                    'attr': {
+                        'class': 'form-control rounded-pill bg-light border-0 py-2 px-4',
+                        'placeholder': 'รหัสผ่าน'
+                    }
+                }) }}
+				{{ form_errors(registrationForm.plainPassword.first) }}
+			</div>
+
+			<div class="mb-3">
+				{{ form_label(registrationForm.plainPassword.second, 'ยืนยันรหัสผ่าน', {'label_attr': {'class': 'form-label visually-hidden'}}) }}
+				{{ form_widget(registrationForm.plainPassword.second, {
+                    'attr': {
+                        'class': 'form-control rounded-pill bg-light border-0 py-2 px-4',
+                        'placeholder': 'ยืนยันรหัสผ่าน'
+                    }
+                }) }}
+				{{ form_errors(registrationForm.plainPassword.second) }}
+			</div>
+
+			<div class="mb-3">
+				{{ form_label(registrationForm.firstname, 'ชื่อ', {'label_attr': {'class': 'form-label visually-hidden'}}) }}
+				{{ form_widget(registrationForm.firstname, {
+                    'attr': {
+                        'class': 'form-control rounded-pill bg-light border-0 py-2 px-4',
+                        'placeholder': 'ชื่อ'
+                    }
+                }) }}
+				{{ form_errors(registrationForm.firstname) }}
+			</div>
+
+			<div class="mb-4">
+				{{ form_label(registrationForm.lastname, 'นามสกุล', {'label_attr': {'class': 'form-label visually-hidden'}}) }}
+				{{ form_widget(registrationForm.lastname, {
+                    'attr': {
+                        'class': 'form-control rounded-pill bg-light border-0 py-2 px-4',
+                        'placeholder': 'นามสกุล'
+                    }
+                }) }}
+				{{ form_errors(registrationForm.lastname) }}
+			</div>
+
+
+			<button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-medium">
+				สมัครสมาชิก
+			</button>
+
+			{{ form_end(registrationForm) }}
+
+			<p class="text-secondary text-center mt-4" style="font-size: 0.8rem;">
+				มีบัญชีอยู่แล้ว?
+				<a href="{{ path('app_login') }}" class="text-info cursor-pointer text-decoration-none fw-bold">
+					เข้าสู่ระบบที่นี่
+				</a>
+			</p>
+
+		</div>
+	</div>
 {% endblock %}

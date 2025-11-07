@@ -1,49 +1,40 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Recipe index{% endblock %}
+{% block title %}Recipe index
+{% endblock %}
 
 {% block body %}
-    <h1>Recipe index</h1>
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h1 class="h3 mb-0 text-dark fw-bold">
+			สูตรอาหาร
+		</h1>
+		<a href="{{ path('app_recipe_new') }}" class="btn btn-primary px-4 py-2">เพิ่มสูตรอาหาร</a>
+	</div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>TitleRecipe</th>
-                <th>Description</th>
-                <th>Ingredients</th>
-                <th>Instructions</th>
-                <th>CookingTime</th>
-                <th>CreateAt</th>
-                <th>UpdateAt</th>
-                <th>Public</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for recipe in recipes %}
-            <tr>
-                <td>{{ recipe.id }}</td>
-                <td>{{ recipe.titleRecipe }}</td>
-                <td>{{ recipe.description }}</td>
-                <td>{{ recipe.ingredients }}</td>
-                <td>{{ recipe.instructions }}</td>
-                <td>{{ recipe.cookingTime }}</td>
-                <td>{{ recipe.createAt ? recipe.createAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ recipe.updateAt ? recipe.updateAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ recipe.public ? 'Yes' : 'No' }}</td>
-                <td>
-                    <a href="{{ path('app_recipe_show', {'id': recipe.id}) }}">show</a>
-                    <a href="{{ path('app_recipe_edit', {'id': recipe.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="10">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_recipe_new') }}">Create new</a>
+	<div class="row">
+		{% for recipe in recipes %}
+			<div class="col-sm-6 mb-4">
+				<div class="card">
+					<div class="card-body">
+						<img src="..." class="card-img-top" alt="...">
+						<div>
+							<h5 class="card-title">{{ recipe.titleRecipe }}</h5>
+							<p class="card-text text-muted">
+								หมวดหมู่:
+								{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}
+							</p>
+							<p class="card-text">
+								เวลาที่ใช้ในการทำ:
+								{{ recipe.cookingTime ? recipe.cookingTime : 'ไม่ได้ระบุ' }}
+							</p>
+							<p class="card-text">สร้างเมื่อ:
+								{{ recipe.createAt|date('d/m/Y') }}
+							</p>
+							<a href="{{ path('app_recipe_show', {'id': recipe.id}) }}" class="btn btn-primary mt-1">ดู</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
 {% endblock %}

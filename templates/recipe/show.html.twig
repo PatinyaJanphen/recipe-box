@@ -1,54 +1,109 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Recipe{% endblock %}
+{% block title %}Recipe
+{% endblock %}
 
 {% block body %}
-    <h1>Recipe</h1>
+	<div class="container mt-4">
+		<div class="row justify-content-center">
+			<div class="col-12 col-lg-10">
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ recipe.id }}</td>
-            </tr>
-            <tr>
-                <th>TitleRecipe</th>
-                <td>{{ recipe.titleRecipe }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ recipe.description }}</td>
-            </tr>
-            <tr>
-                <th>Ingredients</th>
-                <td>{{ recipe.ingredients }}</td>
-            </tr>
-            <tr>
-                <th>Instructions</th>
-                <td>{{ recipe.instructions }}</td>
-            </tr>
-            <tr>
-                <th>CookingTime</th>
-                <td>{{ recipe.cookingTime }}</td>
-            </tr>
-            <tr>
-                <th>CreateAt</th>
-                <td>{{ recipe.createAt ? recipe.createAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>UpdateAt</th>
-                <td>{{ recipe.updateAt ? recipe.updateAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>Public</th>
-                <td>{{ recipe.public ? 'Yes' : 'No' }}</td>
-            </tr>
-        </tbody>
-    </table>
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h1 class="h3 mb-0 text-dark fw-bold">สูตรอาหาร
+						{{ recipe.titleRecipe }}</h1>
+				</div>
 
-    <a href="{{ path('app_recipe_index') }}">back to list</a>
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<h5 class="card-title mb-4 text-primary">
+							<i class="fas fa-utensils me-2"></i>ข้อมูลทั่วไป
+						</h5>
 
-    <a href="{{ path('app_recipe_edit', {'id': recipe.id}) }}">edit</a>
+						<div class="form-floating mb-3">
+							ชื่อเมนู
+							<input type="text" class="form-control" value="{{ recipe.titleRecipe }}" readonly>
+						</div>
 
-    {{ include('recipe/_delete_form.html.twig') }}
+						<div class="mb-3">
+							คำอธิบายสั้นๆ
+							<div class="form-floating">
+								<textarea class="form-control" placeholder="Leave a comment here" style="height: 100px" readonly>{{ recipe.description }}</textarea>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								หมวดหมู่
+								<input type="text" class="form-control" value="{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}" readonly>
+							</div>
+							<div class="col-md-6 mb-3">
+								เวลาปรุง (นาที):
+								<input type="text" class="form-control" value="{{ recipe.cookingTime }}" readonly>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4 d-flex align-items-center">
+						{% if recipe.public %}
+							<div class="text-success fs-4 me-3">
+								<i class="fas fa-toggle-on"></i>
+							</div>
+							<div>
+								<h6 class="fw-bold mb-0 text-success">เผยแพร่สู่สาธารณะ</h6>
+								<small class="text-muted">คนอื่นสามารถเห็นสูตรนี้ได้</small>
+							</div>
+						{% else %}
+							<div class="text-secondary fs-4 me-3">
+								<i class="fas fa-toggle-off"></i>
+							</div>
+							<div>
+								<h6 class="fw-bold mb-0 text-secondary">ส่วนตัว</h6>
+								<small class="text-muted">คุณเห็นสูตรนี้แค่คนเดียว</small>
+							</div>
+						{% endif %}
+					</div>
+				</div>
+				<div class="row mb-4">
+					<div class="col-md-6">
+						<div class="card shadow-sm mb-4 h-100">
+							<div class="card-body p-4">
+								<h5 class="card-title mb-3 text-success">
+									<i class="fas fa-shopping-basket me-2"></i>วัตถุดิบ
+								</h5>
+								<textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 400px" readonly>
+									{{ recipe.ingredients }}
+								</textarea>
+
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="card shadow-sm mb-4 h-100">
+							<div class="card-body p-4">
+								<h5 class="card-title mb-3 text-warning">
+									<i class="fas fa-fire-alt me-2"></i>วิธีทำ
+								</h5>
+								<div class="form-floating">
+									<textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 400px" readonly>
+										{{ recipe.instructions }}
+									</textarea>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+					<a href="{{ path('app_recipe_index') }}" class="btn btn-light me-md-2">ยกเลิก</a>
+					<a href="{{ path('app_recipe_edit', {'id': recipe.id}) }}" class="btn btn-primary px-4 py-2">
+						<i class="fas fa-arrow-left me-1"></i>
+						แก้ไข
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</div>
 {% endblock %}

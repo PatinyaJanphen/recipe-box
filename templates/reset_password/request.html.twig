@@ -1,22 +1,48 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Reset your password{% endblock %}
+{% block title %}Reset your password
+{% endblock %}
 
 {% block body %}
-    {% for flash_error in app.flashes('reset_password_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
-    <h1>Reset your password</h1>
+	<div class="d-flex align-items-center justify-content-center min-vh-100 p-3 p-sm-0">
+		<div class="card shadow-lg p-4 p-sm-5" style="width: 100%; max-width: 400px;">
 
-    {{ form_start(requestForm) }}
-        {{ form_row(requestForm.email) }}
-        <div>
-            <small>
-                Enter your email address, and we will send you a
-                link to reset your password.
-            </small>
-        </div>
+			<h2 class="h3 fw-semibold text-center mb-3 text-dark">
+				ลืมรหัสผ่าน
+			</h2>
+			<p class="text-center text-sm mb-4 text-secondary">
+				คุณลืมรหัสผ่านใช่ไหม!
+			</p>
 
-        <button class="btn btn-primary">Send password reset email</button>
-    {{ form_end(requestForm) }}
+			{% for flash_error in app.flashes('reset_password_error') %}
+				<div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+			{% endfor %}
+
+			{{ form_start(requestForm, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+			<div>
+				<small>
+					ป้อนที่อยู่อีเมลของคุณ และเราจะส่งลิงก์เพื่อรีเซ็ตรหัสผ่านให้กับคุณ
+				</small>
+			</div>
+			<div class="mb-3 mt-4">
+				{{ form_label(requestForm.email, 'อีเมล', {'label_attr': {'class': 'form-label visually-hidden'}}) }}
+				{{ form_widget(requestForm.email, {
+                    'attr': {
+                        'class': 'form-control rounded-pill bg-light border-0 py-2 px-4',
+                        'placeholder': 'อีเมล'
+                    }
+                }) }}
+				{{ form_errors(requestForm.email) }}
+			</div>
+
+			<button class="btn btn-primary w-100 rounded-pill py-2 fw-medium">ส่งอีเมลรีเซ็ตรหัสผ่าน</button>
+			{{ form_end(requestForm) }}
+
+            <p class="text-secondary text-center mt-4" style="font-size: 0.8rem;">
+				<a href="{{ path('app_login') }}" class="text-info cursor-pointer text-decoration-none fw-bold">
+					เข้าสู่ระบบ
+				</a>
+			</p>
+		</div>
+	</div>
 {% endblock %}
