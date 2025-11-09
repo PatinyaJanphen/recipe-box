@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}แก้ไขโปรไฟล์
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-4 mb-5">
+		<div class="row justify-content-center">
+			<div class="col-12 col-lg-10">
+
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h1 class="h3 mb-0 text-dark fw-bold">
+						แก้ไขโปรไฟล์
+					</h1>
+				</div>
+
+				{{ form_start(form) }}
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<h5 class="card-title mb-4 text-primary">
+							<i class="fas fa-user-circle me-2"></i>ข้อมูลทั่วไป
+						</h5>
+
+						<div class="mb-3">
+							{{ form_row(form.firstname) }}
+						</div>
+
+						<div class="mb-3">
+							{{ form_row(form.lastname) }}
+						</div>
+
+					</div>
+				</div>
+
+				<div class="d-flex justify-content-end gap-2">
+					<a href="{{ path('app_profile_show') }}" class="btn btn-link text-muted text-decoration-none">
+						ยกเลิก
+					</a>
+					<button type="submit" class="btn btn-primary px-4 py-2 fw-medium">
+						{{ button_label|default('อัปเดตข้อมูล') }}
+					</button>
+				</div>
+				{{ form_end(form) }}
+
+			</div>
+		</div>
+	</div>
+{% endblock %}

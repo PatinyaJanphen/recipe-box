@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}โปรไฟล์
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-4">
+		<div class="row justify-content-center">
+			<div class="col-12 col-lg-10">
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h1 class="h3 mb-0 text-dark fw-bold">
+						โปรไฟล์
+					</div>
+
+					<div class="card shadow-sm mb-4">
+						<div class="card-body p-4">
+							<h5 class="card-title mb-4 text-primary">
+								<i class="fas fa-utensils me-2"></i>ข้อมูลทั่วไป
+							</h5>
+
+							<div class="mb-3">
+								อีเมล
+								<input type="text" class="form-control" value="{{ user.email }}" readonly>
+							</div>
+
+							<div class="mb-3">
+								ชื่อ
+								<div>
+									<input type="text" class="form-control" value="{{ user.firstname }}" readonly>
+								</div>
+							</div>
+
+							<div class="mb-3">
+								สกุล
+								<div>
+									<input type="text" class="form-control" value="{{ user.lastname }}" readonly>
+								</div>
+							</div>
+
+							<div class="mb-3">
+								การยืนยันอีเมล
+								<div class="form-floating">
+									{% if user.isVerified %}
+										<div>
+											<h6 class="fw-bold mb-0 text-success">ยืนยันแล้ว</h6>
+										</div>
+									{% else %}
+										<div>
+											<h6 class="fw-bold mb-0 text-secondary">ยังไม่ยืนยัน</h6>
+										</div>
+									{% endif %}
+								</div>
+							</div>
+
+						</div>
+					</div>
+
+					<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+						<a href="{{ path('app_home') }}" class="btn btn-light me-md-2">ยกเลิก</a>
+						<a href="{{ path('app_profile_edit') }}" class="btn btn-primary px-4 py-2">
+							<i class="fas fa-arrow-left me-1"></i>
+							แก้ไข
+						</a>
+					</div>
+
+					{{ include('user/_delete_form.html.twig') }}
+				{% endblock %}

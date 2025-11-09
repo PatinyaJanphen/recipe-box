@@ -16,6 +16,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Validator\Constraints\File;
 
 class RecipeType extends AbstractType
 {
@@ -29,7 +31,6 @@ class RecipeType extends AbstractType
                 'label' => 'ชื่อเมนู',
                 'attr' => [
                     'placeholder' => 'เช่น ผัดกะเพราหมูสับ',
-                    'class' => 'form-control-lg',
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'กรุณาระบุชื่อเมนู']),
@@ -86,6 +87,22 @@ class RecipeType extends AbstractType
                 'required' => false,
                 'attr' => ['class' => 'form-check-input'],
                 'label_attr' => ['class' => 'form-check-label'],
+            ])
+            ->add('image', FileType::class, [
+                'label' => 'รูปเมนูอาหาร',
+                'mapped' => false, // ไม่ map auto ไป entity เพราะจะจัดการใน controller 
+                'required' => false,
+                'help' => 'อัพโหลดได้เฉพาะ jpg, png, max 2MB',
+                'constraints' => [
+                    new File([
+                        'maxSize' => '2M',
+                        'mimeTypes' => [
+                            'image/jpeg',
+                            'image/png',
+                        ],
+                        'mimeTypesMessage' => 'อัพโหลดได้เฉพาะไฟล์ jpg, png เท่านั้น',
+                    ])
+                ],
             ])
         ;
     }

@@ -39,6 +39,34 @@
 	</div>
 </div>
 
+<div class="card shadow-sm mb-4 border-info">
+	<div class="card-body p-4">
+		<h5 class="card-title mb-4 text-info fw-bold">
+			<i class="fas fa-image me-2"></i>อัปโหลดรูปอาหาร
+		</h5>
+		<div class="row align-items-center">
+			<div class="col-md-4 text-center mb-3 mb-md-0">
+				{% if recipe is defined and recipe.image %}
+					<img id="preview-image" src="/uploads/recipe/{{ recipe.image }}" alt="รูปเมนูอาหาร" class="img-thumbnail shadow-sm mb-2" style="max-width: 170px; max-height: 170px; object-fit: cover;">
+				{% else %}
+					<img id="preview-image" src="https://placehold.co/170x170?text=No+Image" class="img-thumbnail bg-light mb-2" alt="No image" style="max-width:170px; max-height: 170px; object-fit: cover;">
+				{% endif %}
+			</div>
+			<div class="col-md-8">
+				<div class="mb-2">
+					{{ form_widget(form.image, {'attr': {'onchange': 'previewImage(this)', 'class': 'form-control'}}
+					) }}
+
+					{{ form_errors(form.image) }}
+				</div>
+				<div class="form-text text-muted">
+					อัปโหลดได้เฉพาะไฟล์ .jpg / .png ไฟล์ละไม่เกิน 2MB
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
 <div class="row">
 	<div class="col-md-6">
 		<div class="card shadow-sm mb-4 h-100">
@@ -62,7 +90,6 @@
 	</div>
 </div>
 
-
 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
 	<a href="{{ path('app_recipe_index') }}" class="btn btn-light me-md-2">ยกเลิก</a>
 	<button class="btn btn-primary px-4 py-2">
@@ -70,5 +97,19 @@
 		{{ button_label|default('บันทึกสูตรอาหาร') }}
 	</button>
 </div>
+
+<script>
+	function previewImage(input) {
+		if (input.files && input.files[0]) {
+			var reader = new FileReader();
+
+			reader.onload = function (e) {
+				document.getElementById('preview-image').src = e.target.result;
+			}
+
+			reader.readAsDataURL(input.files[0]);
+		}
+	}
+</script>
 
 {{ form_end(form) }}

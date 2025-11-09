@@ -1,40 +1,72 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Recipe index
+{% block title %}คลังสูตรอาหารของฉัน
 {% endblock %}
 
 {% block body %}
-	<div class="d-flex justify-content-between align-items-center mb-4">
-		<h1 class="h3 mb-0 text-dark fw-bold">
-			สูตรอาหาร
-		</h1>
-		<a href="{{ path('app_recipe_new') }}" class="btn btn-primary px-4 py-2">เพิ่มสูตรอาหาร</a>
-	</div>
+	<div class="container mt-4">
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<h1 class="h3 mb-0 text-dark fw-bold">
+				<i class="fas fa-utensils me-2 text-primary"></i>
+				คลังสูตรอาหารของคุณ
+			</h1>
+			<a href="{{ path('app_recipe_new') }}" class="btn btn-primary px-4 py-2 fw-medium shadow-sm">
+				<i class="fas fa-plus me-1"></i>
+				เพิ่มสูตรอาหารใหม่
+			</a>
+		</div>
 
-	<div class="row">
-		{% for recipe in recipes %}
-			<div class="col-sm-6 mb-4">
-				<div class="card">
-					<div class="card-body">
-						<img src="..." class="card-img-top" alt="...">
-						<div>
-							<h5 class="card-title">{{ recipe.titleRecipe }}</h5>
-							<p class="card-text text-muted">
-								หมวดหมู่:
-								{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}
-							</p>
-							<p class="card-text">
-								เวลาที่ใช้ในการทำ:
-								{{ recipe.cookingTime ? recipe.cookingTime : 'ไม่ได้ระบุ' }}
-							</p>
-							<p class="card-text">สร้างเมื่อ:
-								{{ recipe.createAt|date('d/m/Y') }}
-							</p>
-							<a href="{{ path('app_recipe_show', {'id': recipe.id}) }}" class="btn btn-primary mt-1">ดู</a>
+		{% if recipes is empty %}
+			<div class="alert alert-info text-center py-5 border-0 shadow-sm rounded">
+				<h4 class="alert-heading">ยังไม่มีสูตรอาหารในคลัง!</h4>
+				<p>เริ่มต้นสร้างสูตรอาหารแรกของคุณได้เลย</p>
+				<a href="{{ path('app_recipe_new') }}" class="btn btn-info mt-3">สร้างสูตรแรก</a>
+			</div>
+		{% else %}
+			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+				{% for recipe in recipes %}
+					<div class="col">
+						<div class="card h-100 shadow-sm border-0">
+							{% if recipe.image %}
+								<img src="/uploads/recipe/{{ recipe.image }}" alt="{{ recipe.titleRecipe }}" class="card-img-top" style="height: 180px; object-fit: cover;">
+							{% else %}
+								<img src="https://placehold.co/170x170?text=No+Image" alt="{{ recipe.titleRecipe }}" class="card-img-top" style="height: 180px; object-fit: cover;">
+							{% endif %}
+
+							<div class="card-body d-flex flex-column">
+								<h5 class="card-title fw-bold mb-1">{{ recipe.titleRecipe }}</h5>
+
+								<div class="mb-3">
+									<span class="badge bg-secondary me-2">
+										<i class="fas fa-tag me-1"></i>
+										{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}
+									</span>
+									<span class="badge bg-warning text-dark">
+										<i class="fas fa-clock me-1"></i>
+										{{ recipe.cookingTime ? recipe.cookingTime ~ ' นาที' : 'ไม่ได้ระบุเวลาทำ' }}
+									</span>
+								</div>
+
+								<p class="card-text text-muted small flex-grow-1">
+									{{ recipe.description|default('ไม่มีคำอธิบาย') }}
+								</p>
+
+								<p class="card-text mt-2 small text-end text-success">
+									สร้างเมื่อ:
+									{{ recipe.createAt|date('d/m/Y') }}
+								</p>
+							</div>
+
+							<div class="card-footer bg-light border-0 d-flex justify-content-end gap-2">
+								<a href="{{ path('app_recipe_show', {'id': recipe.id}) }}" class="btn btn-sm btn-outline-primary">
+									<i class="fas fa-eye me-1"></i>
+									ดูสูตร
+								</a>
+							</div>
 						</div>
 					</div>
-				</div>
+				{% endfor %}
 			</div>
-		{% endfor %}
+		{% endif %}
 	</div>
 {% endblock %}

@@ -1,109 +1,88 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Recipe
+{% block title %}
+	{{ recipe.titleRecipe }}
 {% endblock %}
 
 {% block body %}
-	<div class="container mt-4">
+	<div class="container mt-4 mb-5">
 		<div class="row justify-content-center">
 			<div class="col-12 col-lg-10">
 
 				<div class="d-flex justify-content-between align-items-center mb-4">
-					<h1 class="h3 mb-0 text-dark fw-bold">สูตรอาหาร
-						{{ recipe.titleRecipe }}</h1>
+					<h1 class="h3 mb-0 text-dark fw-bold">{{ recipe.titleRecipe }}</h1>
+					<div class="d-flex gap-2">
+						<a href="{{ path('app_recipe_edit', {'id': recipe.id}) }}" class="btn btn-sm btn-outline-primary">
+							<i class="fas fa-edit me-1"></i>
+							แก้ไขสูตร
+						</a>
+						<a href="{{ path('app_recipe_index') }}" class="btn btn-sm btn-outline-secondary">
+							<i class="fas fa-arrow-left me-1"></i>
+							กลับหน้ารายการ
+						</a>
+					</div>
 				</div>
 
 				<div class="card shadow-sm mb-4">
 					<div class="card-body p-4">
-						<h5 class="card-title mb-4 text-primary">
-							<i class="fas fa-utensils me-2"></i>ข้อมูลทั่วไป
-						</h5>
-
-						<div class="form-floating mb-3">
-							ชื่อเมนู
-							<input type="text" class="form-control" value="{{ recipe.titleRecipe }}" readonly>
-						</div>
-
-						<div class="mb-3">
-							คำอธิบายสั้นๆ
-							<div class="form-floating">
-								<textarea class="form-control" placeholder="Leave a comment here" style="height: 100px" readonly>{{ recipe.description }}</textarea>
-							</div>
-						</div>
-
 						<div class="row">
-							<div class="col-md-6 mb-3">
-								หมวดหมู่
-								<input type="text" class="form-control" value="{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}" readonly>
+							<div class="col-md-4 text-center">
+								{% if recipe.image %}
+									<img src="/uploads/recipe/{{ recipe.image }}" alt="{{ recipe.titleRecipe }}" class="img-fluid rounded shadow-sm mb-3" style="max-height: 200px; object-fit: cover;">
+								{% else %}
+									<div class="p-4 border rounded bg-light text-muted">ไม่มีรูปภาพ</div>
+								{% endif %}
 							</div>
-							<div class="col-md-6 mb-3">
-								เวลาปรุง (นาที):
-								<input type="text" class="form-control" value="{{ recipe.cookingTime }}" readonly>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="card shadow-sm mb-4">
-					<div class="card-body p-4 d-flex align-items-center">
-						{% if recipe.public %}
-							<div class="text-success fs-4 me-3">
-								<i class="fas fa-toggle-on"></i>
-							</div>
-							<div>
-								<h6 class="fw-bold mb-0 text-success">เผยแพร่สู่สาธารณะ</h6>
-								<small class="text-muted">คนอื่นสามารถเห็นสูตรนี้ได้</small>
-							</div>
-						{% else %}
-							<div class="text-secondary fs-4 me-3">
-								<i class="fas fa-toggle-off"></i>
-							</div>
-							<div>
-								<h6 class="fw-bold mb-0 text-secondary">ส่วนตัว</h6>
-								<small class="text-muted">คุณเห็นสูตรนี้แค่คนเดียว</small>
-							</div>
-						{% endif %}
-					</div>
-				</div>
-				<div class="row mb-4">
-					<div class="col-md-6">
-						<div class="card shadow-sm mb-4 h-100">
-							<div class="card-body p-4">
-								<h5 class="card-title mb-3 text-success">
-									<i class="fas fa-shopping-basket me-2"></i>วัตถุดิบ
-								</h5>
-								<textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 400px" readonly>
-									{{ recipe.ingredients }}
-								</textarea>
-
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6">
-						<div class="card shadow-sm mb-4 h-100">
-							<div class="card-body p-4">
-								<h5 class="card-title mb-3 text-warning">
-									<i class="fas fa-fire-alt me-2"></i>วิธีทำ
-								</h5>
-								<div class="form-floating">
-									<textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 400px" readonly>
-										{{ recipe.instructions }}
-									</textarea>
+							<div class="col-md-8">
+								<p class="lead text-muted">{{ recipe.description|default('ไม่มีคำอธิบายสั้นๆ สำหรับสูตรนี้') }}</p>
+								<hr class="my-3">
+								<div class="d-flex flex-wrap gap-3">
+									<span class="badge bg-primary fs-6">
+										<i class="fas fa-tag me-1"></i>
+										{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}
+									</span>
+									<span class="badge bg-info text-dark fs-6">
+										<i class="fas fa-clock me-1"></i>
+										{{ recipe.cookingTime ? recipe.cookingTime ~ ' นาที' : 'ไม่ได้ระบุเวลา' }}
+									</span>
+									<span class="badge bg-{{ recipe.public ? 'success' : 'secondary' }} fs-6">
+										<i class="fas fa-{{ recipe.public ? 'globe' : 'lock' }} me-1"></i>
+										{{ recipe.public ? 'สาธารณะ' : 'ส่วนตัว' }}
+									</span>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 
-				<div class="d-grid gap-2 d-md-flex justify-content-md-end">
-					<a href="{{ path('app_recipe_index') }}" class="btn btn-light me-md-2">ยกเลิก</a>
-					<a href="{{ path('app_recipe_edit', {'id': recipe.id}) }}" class="btn btn-primary px-4 py-2">
-						<i class="fas fa-arrow-left me-1"></i>
-						แก้ไข
-					</a>
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<div class="row">
+							<div class="card-header bg-success text-white fw-bold">
+								<i class="fas fa-shopping-basket me-2"></i>
+								วัตถุดิบ / ส่วนผสม
+							</div>
+							<p style="white-space: pre-line;">
+								{{ recipe.ingredients|default('- ไม่ได้ระบุวัตถุดิบ -')}}
+							</p>
+						</div>
+					</div>
 				</div>
 
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<div class="row">
+							<div class="card-header bg-warning text-white fw-bold">
+								<i class="fas fa-shopping-basket me-2"></i>
+								วิธีทำ
+							</div>
+							<p style="white-space: pre-line;">
+								{{ recipe.instructions|default('- ไม่ได้ระบุวิธีทำ -')|nl2br }}
+							</p>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
-{% endblock %}
+</div>{% endblock %}

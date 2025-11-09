@@ -39,6 +39,9 @@ class Recipe
     #[ORM\Column]
     private ?bool $public = null;
 
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $image = null;
+
     #[ORM\ManyToOne(inversedBy: 'recipes')]
     private ?Category $category = null;
 
@@ -155,6 +158,17 @@ class Recipe
     {
         $this->public = $public;
 
+        return $this;
+    }
+
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(?string $image): static
+    {
+        $this->image = $image;
         return $this;
     }
 
