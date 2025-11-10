@@ -13,6 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/profile')]
+#[IsGranted('IS_AUTHENTICATED_FULLY')]
 final class UserController extends AbstractController
 {
     #[Route(name: 'app_profile_show', methods: ['GET'])]
@@ -27,7 +28,6 @@ final class UserController extends AbstractController
     }
 
     #[Route('/edit', name: 'app_profile_edit', methods: ['GET', 'POST'])]
-    #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function edit(Request $request, EntityManagerInterface $entityManager): Response
     {
         /** @var User $user */

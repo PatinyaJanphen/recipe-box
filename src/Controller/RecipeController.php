@@ -12,9 +12,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[Route('/recipe')]
+#[IsGranted('IS_AUTHENTICATED_FULLY')]
 final class RecipeController extends AbstractController
 {
     #[Route(name: 'app_recipe_index', methods: ['GET'])]
@@ -66,6 +68,7 @@ final class RecipeController extends AbstractController
             $entityManager->persist($recipe);
             $entityManager->flush();
 
+            $this->addFlash('success', 'เพิ่มสูตรอาหารเรียบร้อยแล้ว');
             return $this->redirectToRoute('app_recipe_index', [], Response::HTTP_SEE_OTHER);
         }
 
@@ -79,7 +82,8 @@ final class RecipeController extends AbstractController
     public function show(Recipe $recipe): Response
     {
         if ($recipe->getAuthor() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('คุณไม่มีสิทธิ์เข้าถึงสูตรอาหารนี้.');
+            $this->addFlash('error', 'คุณไม่มีสิทธิ์เข้าถึงสูตรอาหารนี้');
+            return $this->redirectToRoute('app_recipe_index');
         }
 
         return $this->render('recipe/show.html.twig', [
@@ -87,11 +91,12 @@ final class RecipeController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_recipe_edit', methods: ['GET', 'POST'])]
+    #[Route('/edit/{id}', name: 'app_recipe_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Recipe $recipe, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
         if ($recipe->getAuthor() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('คุณไม่มีสิทธิ์แก้ไขสูตรอาหารนี้.');
+            $this->addFlash('error', 'คุณไม่มีสิทธิ์เข้าถึงสูตรอาหารนี้');
+            return $this->redirectToRoute('app_recipe_index');
         }
 
         /** @var User $currentUser */
@@ -121,6 +126,7 @@ final class RecipeController extends AbstractController
             }
             $entityManager->flush();
 
+            $this->addFlash('success', 'อัปเดตสูตรอาหารเรียบร้อยแล้ว');
             return $this->redirectToRoute('app_recipe_index', [], Response::HTTP_SEE_OTHER);
         }
 
@@ -136,7 +142,7 @@ final class RecipeController extends AbstractController
         if ($recipe->getAuthor() !== $this->getUser()) {
             throw $this->createAccessDeniedException('คุณไม่มีสิทธิ์ลบสูตรอาหารนี้.');
         }
-        
+
         if ($this->isCsrfTokenValid('delete' . $recipe->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($recipe);
             $entityManager->flush();

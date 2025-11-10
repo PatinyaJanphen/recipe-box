@@ -52,6 +52,7 @@ class RegistrationController extends AbstractController
             );
 
             // do anything else you need here, like send an email
+            $this->addFlash('success', 'สมัครสมาชิกเรียบร้อยแล้ว');
             return $this->redirectToRoute('app_login');
         }
 

@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ recipe.titleRecipe }}
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-4 mb-5">
+		<div class="row justify-content-center">
+			<div class="col-12 col-lg-10">
+
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h1 class="h3 mb-0 text-dark fw-bold">{{ recipe.titleRecipe }}</h1>
+					<div class="d-flex gap-2">
+						<a href="{{ path('app_home') }}" class="btn btn-sm btn-outline-secondary">
+							<i class="fas fa-arrow-left me-1"></i>
+							กลับหน้ารายการ
+						</a>
+					</div>
+				</div>
+
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<div class="row">
+							<div class="col-md-4 text-center">
+								{% if recipe.image %}
+									<img src="/uploads/recipe/{{ recipe.image }}" alt="{{ recipe.titleRecipe }}" class="img-fluid rounded shadow-sm mb-3" style="max-height: 200px; object-fit: cover;">
+								{% else %}
+									<div class="p-4 border rounded bg-light text-muted">ไม่มีรูปภาพ</div>
+								{% endif %}
+							</div>
+							<div class="col-md-8">
+								<p class="lead text-muted">{{ recipe.description|default('ไม่มีคำอธิบาย สำหรับสูตรนี้') }}</p>
+								<hr class="my-3">
+								<div class="d-flex flex-wrap gap-3">
+									<span class="badge bg-primary fs-6">
+										<i class="fas fa-tag me-1"></i>
+										{{ recipe.category ? recipe.category.titleCategory : 'ไม่มีหมวดหมู่' }}
+									</span>
+									<span class="badge bg-info text-dark fs-6">
+										<i class="fas fa-clock me-1"></i>
+										{{ recipe.cookingTime ? recipe.cookingTime ~ ' นาที' : 'ไม่ได้ระบุเวลา' }}
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<div class="row">
+							<div class="card-header bg-success text-white fw-bold">
+								<i class="fas fa-shopping-basket me-2"></i>
+								วัตถุดิบ / ส่วนผสม
+							</div>
+							<p style="white-space: pre-line;">
+								{{ recipe.ingredients|default('- ไม่ได้ระบุวัตถุดิบ -')}}
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="card shadow-sm mb-4">
+					<div class="card-body p-4">
+						<div class="row">
+							<div class="card-header bg-warning text-white fw-bold">
+								<i class="fas fa-shopping-basket me-2"></i>
+								วิธีทำ
+							</div>
+							<p style="white-space: pre-line;">
+								{{ recipe.instructions|default('- ไม่ได้ระบุวิธีทำ -')|nl2br }}
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>{% endblock %}

@@ -28,6 +28,18 @@ class RecipeRepository extends ServiceEntityRepository
         ;
     }
 
+    public function findLastPublic(int $limit): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.public = :public')
+            ->setParameter('public', true)
+            ->orderBy('r.createAt', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
     //    /**
     //     * @return Recipe[] Returns an array of Recipe objects
     //     */
