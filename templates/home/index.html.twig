@@ -6,7 +6,7 @@
 {% block body %}
 	<div class="p-5 mb-4 bg-primary text-white rounded-3 shadow-sm text-center" style="background: linear-gradient(45deg, #0d6efd, #0dcaf0);">
 		<div class="container-fluid py-4">
-			<h1 class="display-5 fw-bold">ยินดีต้อนรับสู่ My Recipe Box 🍳</h1>
+			<h1 class="display-5 fw-bold">ยินดีต้อนรับสู่ กล่องสูตรอาหารของฉัน 🍳</h1>
 			<p class="col-md-8 fs-4 mx-auto">พื้นที่สำหรับเก็บและแบ่งปันสูตรอาหารจานโปรดของคุณ</p>
 			{% if not app.user %}
 				<a href="{{ path('app_register') }}" class="btn btn-light btn-lg px-4 fw-bold mt-3 text-primary">
@@ -21,13 +21,30 @@
 	</div>
 
 	<div class="container">
+		<div class="mb-4">
+			<form method="get" action="{{ path('app_home') }}" class="row g-2">
+				<div class="col-12 col-md-10">
+					<input type="search" name="q" class="form-control form-control-lg" placeholder="ค้นหาสูตรอาหาร..." value="{{ q|default('') }}" />
+				</div>
+				<div class="col-12 col-md-2 d-grid">
+					<button class="btn btn-primary btn-lg" type="submit">
+						<i class="fas fa-search me-1"></i> ค้นหา
+					</button>
+				</div>
+			</form>
+		</div>
+
 		<h2 class="mb-4 fw-bold text-dark border-bottom pb-2">
 			<i class="fas fa-fire-alt text-warning me-2"></i>สูตรอาหารล่าสุดจากชุมชน
 		</h2>
 
 		{% if recipes is empty %}
 			<div class="alert alert-info text-center">
-				ยังไม่มีการแชร์สูตรอาหารสาธารณะในขณะนี้ มาเป็นคนแรกที่แบ่งปันกันเถอะ!
+				{% if q is defined and q %}
+					ไม่พบผลลัพธ์สำหรับ "<strong>{{ q }}</strong>" ลองคำค้นหาอื่นดูไหม?
+				{% else %}
+					ยังไม่มีการแชร์สูตรอาหารสาธารณะในขณะนี้ มาเป็นคนแรกที่แบ่งปันกันเถอะ!
+				{% endif %}
 			</div>
 		{% else %}
 			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">

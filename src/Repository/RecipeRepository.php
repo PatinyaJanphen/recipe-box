@@ -40,6 +40,29 @@ class RecipeRepository extends ServiceEntityRepository
         ;
     }
 
+	public function searchPublic(string $searchTerm, int $limit = 20): array
+    {
+		$qb = $this->createQueryBuilder('r')
+			->andWhere('r.public = :public')
+			->setParameter('public', true)
+			->orderBy('r.createAt', 'DESC')
+		;
+
+		$normalized = trim($searchTerm);
+		if ($normalized !== '') {
+			$qb
+				->andWhere('(r.titleRecipe LIKE :term OR r.description LIKE :term)')
+				->setParameter('term', '%' . $normalized . '%')
+			;
+		}
+
+		return $qb
+			->setMaxResults($limit)
+			->getQuery()
+			->getResult()
+		;
+	}
+
     //    /**
     //     * @return Recipe[] Returns an array of Recipe objects
     //     */
