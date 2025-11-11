@@ -41,6 +41,26 @@
 										<i class="fas fa-clock me-1"></i>
 										{{ recipe.cookingTime ? recipe.cookingTime ~ ' นาที' : 'ไม่ได้ระบุเวลา' }}
 									</span>
+
+									{% if app.user %}
+										{% if is_favorited(recipe, app.user) %}
+											<form method="POST" action="{{ path('app_favorite_remove', {'id': recipe.id}) }}" class="d-inline">
+												<input type="hidden" name="_token" value="{{ csrf_token('favorite' ~ recipe.id) }}">
+												<button type="submit" class="btn btn-danger px-4 py-2 fw-medium shadow-sm">
+													<i class="fas fa-heart me-1"></i>
+													เลิกเป็นรายการโปรด
+												</button>
+											</form>
+										{% else %}
+											<form method="POST" action="{{ path('app_favorite_add', {'id': recipe.id}) }}" class="d-inline">
+												<input type="hidden" name="_token" value="{{ csrf_token('favorite' ~ recipe.id) }}">
+												<button type="submit" class="btn btn-outline-danger px-4 py-2 fw-medium shadow-sm">
+													<i class="far fa-heart me-1"></i>
+													เพิ่มรายการโปรด
+												</button>
+											</form>
+										{% endif %}
+									{% endif %}
 								</div>
 							</div>
 						</div>

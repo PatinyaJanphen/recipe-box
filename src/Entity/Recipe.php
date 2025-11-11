@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\RecipeRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -49,6 +51,12 @@ class Recipe
     #[ORM\JoinColumn(nullable: false)]
     private ?user $author = null;
 
+    /**
+     * @var Collection<int, Favorite>
+     */
+    #[ORM\OneToMany(targetEntity: Favorite::class, mappedBy: 'recipe')]
+    private Collection $favorites;
+
     #[ORM\PreUpdate]
     public function setUpdatedAtValue(): void
     {
@@ -58,6 +66,7 @@ class Recipe
     public function __construct()
     {
         $this->createAt = new \DateTimeImmutable();
+        $this->favorites = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -192,6 +201,36 @@ class Recipe
     public function setAuthor(?user $author): static
     {
         $this->author = $author;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Favorite>
+     */
+    public function getFavorites(): Collection
+    {
+        return $this->favorites;
+    }
+
+    public function addFavorite(Favorite $favorite): static
+    {
+        if (!$this->favorites->contains($favorite)) {
+            $this->favorites->add($favorite);
+            $favorite->setRecipe($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFavorite(Favorite $favorite): static
+    {
+        if ($this->favorites->removeElement($favorite)) {
+            // set the owning side to null (unless already changed)
+            if ($favorite->getRecipe() === $this) {
+                $favorite->setRecipe(null);
+            }
+        }
 
         return $this;
     }
